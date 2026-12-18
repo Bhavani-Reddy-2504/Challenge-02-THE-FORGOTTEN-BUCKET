@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #040b16;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040b16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0d9488;
+  border-radius: 9999px;
+}
+
+@keyframes floatBubble {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-28px) translateX(6px);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-60px) translateX(-4px);
+    opacity: 0;
+  }
+}
+
+.bubble-particle {
+  animation: floatBubble linear infinite;
+}

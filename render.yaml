@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: challenge-02-the-forgotten-bucket
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: FLAG_MODE
+        value: per_instance
+      - key: FLAG_PREFIX
+        value: BREACH
+      - key: INSTANCE_SECRET
+        generateValue: true
+      - key: HMAC_SECRET
+        generateValue: true
+      - key: HOST
+        value: 127.0.0.1
+      - key: BACKEND_PORT
+        value: "8000"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: RATE_LIMIT_REQUESTS
+        value: "45"
+      - key: RATE_LIMIT_WINDOW_SEC
+        value: "30"
+      - key: QUERY_RATE_LIMIT_REQUESTS
+        value: "15"
+      - key: QUERY_RATE_LIMIT_WINDOW_SEC
+        value: "30"
+      - key: RESET_COOLDOWN_SEC
+        value: "30"

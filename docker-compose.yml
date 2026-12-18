@@ -1,0 +1,60 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      FLAG_PREFIX: ${FLAG_PREFIX:-BREACH}
+      FLAG_MODE: ${FLAG_MODE:-per_instance}
+      CHALLENGE_FLAG: ${CHALLENGE_FLAG:-}
+      HMAC_SECRET: ${HMAC_SECRET:-}
+      INSTANCE_SECRET: ${INSTANCE_SECRET:-}
+      RATE_LIMIT_REQUESTS: ${RATE_LIMIT_REQUESTS:-45}
+      RATE_LIMIT_WINDOW_SEC: ${RATE_LIMIT_WINDOW_SEC:-30}
+      QUERY_RATE_LIMIT_REQUESTS: ${QUERY_RATE_LIMIT_REQUESTS:-15}
+      QUERY_RATE_LIMIT_WINDOW_SEC: ${QUERY_RATE_LIMIT_WINDOW_SEC:-30}
+      RESET_COOLDOWN_SEC: ${RESET_COOLDOWN_SEC:-30}
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - pelagic_internal
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${HOST_PORT:-8086}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - pelagic_internal
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+    restart: unless-stopped
+
+networks:
+  pelagic_internal:
+    driver: bridge
